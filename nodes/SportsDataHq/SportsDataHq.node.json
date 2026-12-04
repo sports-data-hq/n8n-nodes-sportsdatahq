@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-sportsdatahq.sportsDataHq",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/sports-data-hq/n8n-nodes-sportsdatahq#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/sports-data-hq/n8n-nodes-sportsdatahq#readme"
+			}
+		]
+	}
+}

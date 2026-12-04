@@ -1,0 +1,59 @@
+{
+	"name": "n8n-nodes-sportsdatahq",
+	"version": "0.1.0",
+	"description": "n8n community node for SportsDataHQ: stats, play-by-play and odds data for NHL, NFL, NBA, MLB, soccer, tennis, golf, UFC and cricket.",
+	"license": "MIT",
+	"homepage": "https://sportsdatahq.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"sports",
+		"sports-data",
+		"odds",
+		"nhl",
+		"nfl",
+		"nba",
+		"mlb"
+	],
+	"author": {
+		"name": "SportsDataHQ",
+		"email": "support@sportsdatahq.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/sports-data-hq/n8n-nodes-sportsdatahq.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"generate": "node scripts/generate-tools.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SportsDataHqApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/SportsDataHq/SportsDataHq.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
