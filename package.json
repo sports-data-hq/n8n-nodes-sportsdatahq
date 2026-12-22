@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-sportsdatahq",
-	"version": "0.1.1",
+	"version": "1.0.0",
 	"description": "n8n community node for SportsDataHQ: stats, play-by-play and odds data for NHL, NFL, NBA, MLB, soccer, tennis, golf, UFC and cricket.",
 	"license": "MIT",
 	"homepage": "https://sportsdatahq.com",
@@ -28,10 +28,12 @@
 		"build:watch": "tsc --watch",
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
+		"test": "tsc -p . && node --experimental-strip-types --test test/",
 		"lint:fix": "n8n-node lint --fix",
 		"generate": "node scripts/generate-tools.mjs",
 		"release": "n8n-node release",
-		"prepublishOnly": "n8n-node prerelease"
+		"prepublishOnly": "n8n-node prerelease",
+		"generate:schema": "node scripts/generate-schema.mjs"
 	},
 	"files": [
 		"dist"

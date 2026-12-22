@@ -7,25 +7,7 @@ import type {
 } from 'n8n-workflow';
 import { BRANDS } from '../nodes/SportsDataHq/tools.generated';
 
-// The cheapest call each brand offers (1 credit, no required arguments), used to check a key.
-const TEST_TOOL: Record<string, string> = {
-	nhl: 'list_teams',
-	nfl: 'list_teams',
-	nba: 'list_teams',
-	mlb: 'list_teams',
-	soccer: 'list_teams',
-	tennis: 'list_tournaments',
-	golf: 'list_tournaments',
-	mma: 'list_events',
-	cricket: 'list_teams',
-};
-
 const brandStems = BRANDS.map((b) => b.domain.replace('.com', ''));
-
-// Expression pieces, evaluated by n8n when the credential is tested.
-const testUrl =
-	'={{ $credentials.keyFor === "sportsdatahq" ? "/v1/nba/list_teams" : ' +
-	`({${BRANDS.map((b) => `"${b.domain.replace('.com', '')}": "/v1/${TEST_TOOL[b.sport]}"`).join(', ')}})[$credentials.keyFor] }}`;
 
 export class SportsDataHqApi implements ICredentialType {
 	name = 'sportsDataHqApi';
@@ -34,7 +16,7 @@ export class SportsDataHqApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/sportsdatahq.svg', dark: 'file:../icons/sportsdatahq.dark.svg' };
 
-	documentationUrl = 'https://sportsdatahq.com';
+	documentationUrl = 'https://github.com/sports-data-hq/n8n-nodes-sportsdatahq#credentials';
 
 	properties: INodeProperties[] = [
 		{
@@ -73,14 +55,13 @@ export class SportsDataHqApi implements ICredentialType {
 		},
 	};
 
-	// Costs 1 credit.
+	// GET /v1/balance is free: it reads the key's credit balance without spending a credit or running a tool.
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL:
 				'={{ $credentials.keyFor === "sportsdatahq" ? "https://api.sportsdatahq.com" : "https://mcp." + $credentials.keyFor + ".com" }}',
-			url: testUrl,
-			method: 'POST',
-			body: {},
+			url: '/v1/balance',
+			method: 'GET',
 		},
 	};
 }

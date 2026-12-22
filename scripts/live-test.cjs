@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// One live call through the node's execute() with a small stand-in for n8n's runtime.
+// One live call through the version 1 node's execute() with a small stand-in for n8n's runtime.
 //   node scripts/live-test.cjs <key-file> <brand-domain-stem> <sport> <tool>
 // Example (2 credits): node scripts/live-test.cjs ./dunkapi.txt dunkapi nba get_standings
 // The key is read inside this process and never printed.
 const fs = require('node:fs');
-const { SportsDataHq } = require('../dist/nodes/SportsDataHq/SportsDataHq.node.js');
+const { SportsDataHqV1 } = require('../dist/nodes/SportsDataHq/SportsDataHqV1.node.js');
 
 const [keyFile, keyFor, sport, tool] = process.argv.slice(2);
 if (!keyFile || !keyFor || !sport || !tool) {
@@ -46,7 +46,7 @@ const ctx = {
 };
 
 (async () => {
-	const node = new SportsDataHq();
+	const node = new SportsDataHqV1();
 	const [out] = await node.execute.call(ctx);
 	const first = out[0] ? out[0].json : {};
 	const { _credits_used, _credits_remaining } = first;
