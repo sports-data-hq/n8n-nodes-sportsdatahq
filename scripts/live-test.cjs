@@ -1,23 +1,25 @@
 #!/usr/bin/env node
-// One live call through the version 1 node's execute() with a small stand-in for n8n's runtime.
-//   node scripts/live-test.cjs <key-file> <brand-domain-stem> <sport> <tool>
-// Example (2 credits): node scripts/live-test.cjs ./dunkapi.txt dunkapi nba get_standings
+// One live call through the node's execute() with a small stand-in for n8n's runtime.
+//   node scripts/live-test.cjs <key-file> <brand-domain-stem> <sport> <resource> <operation>
+// Example (2 credits): node scripts/live-test.cjs ./dunkapi.txt dunkapi nba standing getMany
 // The key is read inside this process and never printed.
 const fs = require('node:fs');
-const { SportsDataHqV1 } = require('../dist/nodes/SportsDataHq/SportsDataHqV1.node.js');
+const { SportsDataHq } = require('../dist/nodes/SportsDataHq/SportsDataHq.node.js');
 
-const [keyFile, keyFor, sport, tool] = process.argv.slice(2);
-if (!keyFile || !keyFor || !sport || !tool) {
-	console.error('usage: live-test.cjs <key-file> <keyFor> <sport> <tool>');
+const [keyFile, keyFor, sport, resource, operation] = process.argv.slice(2);
+if (!keyFile || !keyFor || !sport || !resource || !operation) {
+	console.error('usage: live-test.cjs <key-file> <keyFor> <sport> <resource> <operation>');
 	process.exit(2);
 }
 const apiKey = fs.readFileSync(keyFile, 'utf8').trim();
 
 const params = {
-	resource: sport,
-	operation: tool,
-	parameters: '{}',
-	commonFields: {},
+	sport,
+	resource,
+	operation,
+	additionalFields: {},
+	returnAll: false,
+	limit: 50,
 	options: { includeCredits: true },
 };
 
@@ -46,7 +48,7 @@ const ctx = {
 };
 
 (async () => {
-	const node = new SportsDataHqV1();
+	const node = new SportsDataHq();
 	const [out] = await node.execute.call(ctx);
 	const first = out[0] ? out[0].json : {};
 	const { _credits_used, _credits_remaining } = first;
