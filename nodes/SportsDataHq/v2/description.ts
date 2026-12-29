@@ -1,5 +1,5 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
-import { BRANDS } from '../tools.generated';
+import { BRANDS } from '../brands';
 import { apiName, OPERATIONS, RESOURCES, type FieldDef, type OperationDef, type Sport } from './operations';
 import { SCHEMA } from './schema.generated';
 

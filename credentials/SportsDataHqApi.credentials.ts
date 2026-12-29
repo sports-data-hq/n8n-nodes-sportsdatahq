@@ -5,7 +5,7 @@ import type {
 	ICredentialType,
 	INodeProperties,
 } from 'n8n-workflow';
-import { BRANDS } from '../nodes/SportsDataHq/tools.generated';
+import { BRANDS } from '../nodes/SportsDataHq/brands';
 
 const brandStems = BRANDS.map((b) => b.domain.replace('.com', ''));
 

@@ -67,7 +67,7 @@ Odds, player props and line movement are market data as the bookmakers posted it
 
 ## Upgrading from 0.x
 
-Version 1.0.0 of the package contains **two versions of the node**. Workflows built with 0.x keep working unchanged: they stay on node version 1 (Sport, Tool and Parameters (JSON)), and n8n does not offer that version for new nodes. New nodes you add get version 2 (resources and operations). To move a workflow to version 2, add a new SportsDataHQ node, pick the resource and operation that matches your old tool, and delete the old node. The credential is the same, so nothing to set up again. Version 1 will be removed in a later major release, with notice.
+Version 2.0.0 of the package has one node, built on resources and operations. The older node (Sport, Tool and Parameters (JSON)) is no longer included. If a workflow was built with 0.x, add a new SportsDataHQ node, pick the resource and operation that matches your old tool, and delete the old node before you update. The credential is the same, so there is nothing to set up again. Workflows built with 1.0.0 on the resource and operation node keep working as they are.
 
 ## Example workflows
 
@@ -111,7 +111,7 @@ The arguments of every tool are generated from each sport's public OpenAPI spec 
 npm run generate:schema
 ```
 
-This rewrites `nodes/SportsDataHq/v2/schema.generated.ts`. The tests check every field of every operation against it, so a renamed argument fails the build instead of a workflow. `npm run generate` does the same for the tool list of version 1.
+This rewrites `nodes/SportsDataHq/v2/schema.generated.ts`. The tests check every field of every operation against it, so a renamed argument fails the build instead of a workflow.
 
 ## Development
 
@@ -122,7 +122,7 @@ npm test
 npm run build
 ```
 
-`scripts/live-test.cjs` runs the version 1 node once against the live API with a key file you pass in; the key is read in-process and never printed. Release steps are in [docs/RELEASE.md](docs/RELEASE.md).
+`scripts/live-test.cjs` runs the node once against the live API with a key file you pass in; the key is read in-process and never printed. Release steps are in [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Terms
 
